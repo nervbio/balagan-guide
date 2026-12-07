@@ -103,6 +103,18 @@ window.ICONS = {
   "Frostburn Skull": "abilities/lich_frost_nova", "King's Pincer": "abilities/sandking_caustic_finale",
   "Slyrak's Heart": "abilities/dragon_knight_elder_dragon_form",
 
+  // ---- элитные враги (иконка по смыслу модификатора) ----
+  "Deadly": "abilities/bloodseeker_bloodrage", "Quick": "abilities/dark_seer_surge", "Shock": "abilities/zuus_static_field",
+  "Burning": "abilities/jakiro_macropyre", "Freezing": "abilities/ancient_apparition_ice_blast", "Meteoric": "abilities/invoker_chaos_meteor",
+  "Flickering": "abilities/antimage_blink", "Bulwark": "abilities/mars_bulwark", "Shell": "items/lotus_orb", "Eldritch": "abilities/enigma_black_hole",
+
+  // ---- правила ----
+  "2 жизни": "items/aegis", "Без жизней": "abilities/necrolyte_reapers_scythe", "Таймер": "items/cheese",
+  "Сувениры": "img/treasure.png", "Лавка": "items/hand_of_midas", "Аттракционы": "abilities/wisp_relocate",
+
+  // ---- финальный босс (кадр с официального постера акта II) ----
+  "Cogliacci — Король-кукловод": "img/cogliacci.jpg",
+
   // ---- боссы (портрет героя-основы) ----
   "Maelrawn's Fabrication": "heroes/tidehunter", "Mechanical Messiah": "heroes/pugna", "Devils Inside": "heroes/life_stealer",
   "Construct of Ethreain": "heroes/lich", "Rogue Replica": "heroes/sven", "Elemental Mimictron": "heroes/morphling",

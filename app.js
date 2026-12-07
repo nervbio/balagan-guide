@@ -16,12 +16,35 @@
   // иконка предмета/способности по названию; если нет — запасной значок
   const ICONS = window.ICONS || {};
   const iconKey = (name) => ICONS[name] || (/^Свиток/.test(name) ? "items/recipe" : null);
+  const iconSrc = (k) => k.startsWith("img/") ? k : `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/${k}.png`;
   const ico = (name, fallback = "🎁", cls = "ico") => {
     const k = iconKey(name);
     return k
-      ? `<img class="${cls}" src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/${k}.png" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${fallback}'))">`
+      ? `<img class="${cls}" src="${iconSrc(k)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${fallback}'))">`
       : `<span class="${cls} ico-fb">${fallback}</span>`;
   };
+
+  // баннеры разделов (официальные арты «Тёмного карнавала» + коллажи из иконок)
+  const BANNERS = {
+    tiers: ["banner_tiers.jpg", "Тир-лист героев", "Кого брать в «Балаган безумия»"],
+    antiques: ["banner_antiques.jpg", "Реликвии", "21 реликвия · рецепты и статы"],
+    souvenirs: ["banner_souvenirs.jpg", "Сувениры", "Личные и общие · поиск по герою"],
+    bosses: ["banner_bosses.jpg", "Боссы", "Автоматоны и Кольяччи"],
+    enemies: ["banner_enemies.jpg", "Элитные враги", "Модификаторы и как с ними бороться"],
+    rules: ["banner_rules.jpg", "Правила", "Маршрут, жизни, сложности, прокачка"],
+    rewards: ["banner_rewards.jpg", "Награды", "Достижения и косметика"],
+    ch2: ["banner_ch2.jpg", "Глава 2", "9 новых героев · The Summoning"],
+  };
+  const banner = (page) => {
+    const b = BANNERS[page];
+    return b ? `<div class="banner"><img src="img/${b[0]}" alt=""><div class="banner-txt"><div class="banner-t">${b[1]}</div><div class="banner-s">${b[2]}</div></div></div>` : "";
+  };
+  const rewardIcon = (t) =>
+    /Puppet King|Клоун/.test(t) ? "img/sets.png" :
+    /вард/i.test(t) ? "items/ward_observer" :
+    /реликвии/.test(t) ? "items/ballista" :
+    /Roshan/.test(t) ? "items/aegis" :
+    /Сыграть|очко|Разблокировать/.test(t) ? "img/candy.png" : "img/treasure.png";
   const chipIco = (name) => (iconKey(name) ? ico(name, "", "chip-ico") : "");
   const heroById = Object.fromEntries(G.heroes.map((h) => [h.id, h]));
   const antByName = Object.fromEntries(G.antiques.map((a) => [a.name, a]));
@@ -49,7 +72,7 @@
     closeSheet();
     if (tg) { page === "hero" ? tg.BackButton.show() : tg.BackButton.hide(); }
     const render = PAGES[page] || PAGES.tiers;
-    view.innerHTML = render(arg);
+    view.innerHTML = (PAGES[page] ? banner(page) : banner("tiers")) + render(arg);
     window.scrollTo(0, 0);
     if (page === "souvenirs") bindSouvenirs();
   }
@@ -231,7 +254,7 @@
       return `<div class="note" style="margin:0 4px 10px">Элитные враги с модификаторами. Узнай их по эффекту над головой.</div>
         <div class="stack">${G.enemies.map((e) => `
           <div class="row" style="cursor:default">
-            <div class="row-ico">${e.icon}</div>
+            ${ico(e.name, e.icon, "sq-img")}
             <div class="row-main"><div class="row-title">${esc(e.name)}</div><div class="row-sub">${esc(e.text)}</div></div>
           </div>`).join("")}</div>`;
     },
@@ -243,7 +266,7 @@
         <div class="card note" style="color:var(--text)">${esc(G.route)}</div>
         <h2 class="sec">Правила</h2>
         <div class="stack">${G.rules.map((r) => `
-          <div class="row" style="cursor:default"><div class="row-ico">${r.icon}</div>
+          <div class="row" style="cursor:default">${iconKey(r.title) ? ico(r.title, r.icon, "sq-img") : `<div class="row-ico">${r.icon}</div>`}
           <div class="row-main"><div class="row-title">${esc(r.title)}</div><div class="row-sub">${esc(r.text)}</div></div></div>`).join("")}</div>
         <h2 class="sec">Сложности</h2>
         <div class="stack">${G.difficulties.map((d, i) => `
@@ -257,7 +280,10 @@
     rewards() {
       return G.achievements.map((g) => `
         <h2 class="sec">${esc(g.group)}</h2>
-        <div class="stack">${g.items.map((i) => `<div class="row" style="cursor:default"><div class="row-ico">🏅</div><div class="row-main"><div class="row-title" style="font-weight:500">${esc(i)}</div></div></div>`).join("")}</div>`).join("");
+        <div class="stack">${g.items.map((i) => {
+          const k = rewardIcon(i);
+          return `<div class="row" style="cursor:default"><img class="${k.startsWith("img/") ? "reward-img" : "sq-img"}" src="${iconSrc(k)}" alt="" loading="lazy"><div class="row-main"><div class="row-title" style="font-weight:500">${esc(i)}</div></div></div>`;
+        }).join("")}</div>`).join("");
     },
 
     ch2() {
@@ -277,7 +303,7 @@
   // фильтр категорий реликвий
   document.addEventListener("click", (e) => {
     const f = e.target.closest("[data-antcat]");
-    if (f) { PAGES._antCat = f.dataset.antcat; view.innerHTML = PAGES.antiques(); }
+    if (f) { PAGES._antCat = f.dataset.antcat; view.innerHTML = banner("antiques") + PAGES.antiques(); }
   });
 
   // ---------- сувениры: поиск и фильтры ----------

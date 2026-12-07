@@ -116,6 +116,6 @@ window.ICONS = {
   "Cogliacci — Король-кукловод": "img/cogliacci.jpg",
 
   // ---- боссы (портрет героя-основы) ----
-  "Maelrawn's Fabrication": "heroes/tidehunter", "Mechanical Messiah": "heroes/pugna", "Devils Inside": "heroes/life_stealer",
-  "Construct of Ethreain": "heroes/lich", "Rogue Replica": "heroes/sven", "Elemental Mimictron": "heroes/morphling",
+  "Maelrawn's Fabrication": "img/bosses/maelrawns-fabrication.jpg", "Mechanical Messiah": "img/bosses/mechanical-messiah.jpg", "Devils Inside": "img/bosses/devils-inside.jpg",
+  "Construct of Ethreain": "img/bosses/construct-of-ethreain.jpg", "Rogue Replica": "img/bosses/rogue-replica.jpg", "Elemental Mimictron": "heroes/morphling",
 };

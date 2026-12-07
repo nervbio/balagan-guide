@@ -219,7 +219,7 @@ window.GUIDE = {
         { name: "Berserker's Kit", skill: "Whirling Axes", text: "Топоры всегда накладывают эффекты стойки (Maim / Ensnare) на 50%." },
         { name: "Hypnotic Salts", skill: "Battle Trance", text: "Ульта с 1 уровня; убийства продлевают её (капитаны и боссы — на 2 сек)." },
         { name: "Rage Band", skill: "Fervor", text: "При смене цели сохраняет половину стаков; смерть цели выпускает атаки по случайным врагам." },
-        { name: "Trick Hatchets", skill: "Berserker's Rage", text: "После смены стойки первая атака бросает топоры (КД 3 сек)." },
+        { name: "Trick Hatchets", skill: "Whirling Axes", text: "После смены стойки первая атака бросает топоры (КД 3 сек)." },
       ],
     },
     {

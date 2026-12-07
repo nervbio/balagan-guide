@@ -20,7 +20,9 @@
 
   // иконка предмета/способности по названию; если нет — запасной значок
   const ICONS = window.ICONS || {};
-  const iconKey = (name) => ICONS[name] || (S.souv[name] && S.souv[name].i) || (S.relicIcons && S.relicIcons[name]) || (/^Свиток/.test(name) ? "items/recipe" : null);
+  // сначала — настоящие иконки события из файлов игры (img/dc), потом запасные из icons.js
+  const gameIco = (name) => { const k = (S.souv[name] && S.souv[name].i) || (S.relicIcons && S.relicIcons[name]); return k && k.startsWith("img/") ? k : null; };
+  const iconKey = (name) => gameIco(name) || ICONS[name] || (S.souv[name] && S.souv[name].i) || (S.relicIcons && S.relicIcons[name]) || (/^Свиток/.test(name) ? "items/recipe" : null);
   const iconSrc = (k) => k.startsWith("img/") ? k : `${CDN}${k}.png`;
   const ico = (name, fallback = "◆", cls = "ico") => {
     const k = iconKey(name);

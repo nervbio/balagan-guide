@@ -20,7 +20,7 @@
 
   // иконка предмета/способности по названию; если нет — запасной значок
   const ICONS = window.ICONS || {};
-  const iconKey = (name) => ICONS[name] || (S.souv[name] && S.souv[name].i) || (/^Свиток/.test(name) ? "items/recipe" : null);
+  const iconKey = (name) => ICONS[name] || (S.souv[name] && S.souv[name].i) || (S.relicIcons && S.relicIcons[name]) || (/^Свиток/.test(name) ? "items/recipe" : null);
   const iconSrc = (k) => k.startsWith("img/") ? k : `${CDN}${k}.png`;
   const ico = (name, fallback = "◆", cls = "ico") => {
     const k = iconKey(name);
@@ -200,6 +200,37 @@
     `);
   }
 
+  // ---------- правдивая статистика: победные сборки игроков + реплеи ----------
+  const winsOf = (imgKey) => (imgKey ? (S.heroes[imgKey] || {}).wins : S.wins) || { n: 0, relics: [], souv: [] };
+  const winMaps = {};
+  const winCount = (imgKey, kind, name) => {
+    const k = (imgKey || "_all") + kind;
+    if (!winMaps[k]) winMaps[k] = Object.fromEntries(winsOf(imgKey)[kind] || []);
+    return winMaps[k][name] || 0;
+  };
+  // список «что берут»: реликвии или сувениры героя
+  function takeList(h, kind) {
+    const s = stat(h) || {};
+    const w = winsOf(h.img);
+    const repMap = (s.rep && s.rep[kind]) || {};
+    const names = [...new Set([...(w[kind] || []).map((x) => x[0]), ...Object.keys(repMap)])];
+    const rows = names.map((name) => ({ name, c: winCount(h.img, kind, name), r: repMap[name] }))
+      .sort((a, b) => b.c - a.c || (b.r ? b.r[0] : 0) - (a.r ? a.r[0] : 0)).slice(0, 8);
+    if (!rows.length) return `<div class="card note">Пока нет ни победных сборок, ни реплеев с ${kind === "relics" ? "реликвиями" : "сувенирами"} на этом герое.</div>`;
+    return `<div class="card" style="padding:6px 12px">${rows.map(({ name, c, r }) => {
+      const share = w.n ? (c / w.n) * 100 : 0;
+      const attr = kind === "relics" ? `data-ant="${esc(name)}"` : `data-souv="${esc(name)}" data-hero="${h.img}"`;
+      return `
+        <div class="item-row link" ${attr}>
+          ${ico(name, "◆", kind === "relics" ? "" : "round")}
+          <div class="item-mid"><div class="item-name">${esc(name)}</div>
+            <div class="bar"><i style="width:${share}%"></i></div>
+            <div class="small">${r ? `реплеи: <b class="${r[3] >= 0 ? "up" : "down"}">${pct(r[2], 0)} побед</b> в ${r[0]} забегах` : "в реплеях не встречалась"}</div></div>
+          <div class="item-end"><b>${c}<small>/${w.n}</small></b><span>победных сборок</span></div>
+        </div>`;
+    }).join("")}</div>`;
+  }
+
   // тир-лист сувениров героя: наш расчёт по пулу героя, силе сувенира, выбору гида и данным реплеев
   function souvTiers(h) {
     const pool = S.pools[h.img] || [];
@@ -214,6 +245,8 @@
       if (r) {
         if (r[0] >= 5 && r[3] >= 5) { sc += 3; best = true; } else if (r[3] > 0) sc += 1; else if (r[3] <= -5) sc -= 2;
       }
+      const w = winCount(h.img, "souv", name);
+      if (w >= 2) { sc += 2; best = true; } else if (w === 1) sc += 1;
       return { name, sc, ex, best, rs: r ? r[1] : 0, n: d.n || 99 };
     }).sort((a, b) => b.sc - a.sc || b.rs - a.rs || a.n - b.n || a.name.localeCompare(b.name));
     const sN = Math.min(6, Math.max(4, scored.filter((x) => x.sc >= 7).length));
@@ -239,7 +272,7 @@
             <div class="hero-info">
               <div class="hero-name">${esc(h.name)} ${costTag(h.cost)}</div>
               <div class="hero-role">${esc(h.role)}</div>
-              <div class="hero-items">${h.antiques.slice(0, 3).map((a) => ico(a, "", "mini-ico")).join("")}<span>${h.souvenirs.slice(0, 2).map((x) => esc(x.name)).join(", ")}</span></div>
+              <div class="hero-items">${(winsOf(h.img).relics.length >= 2 ? winsOf(h.img).relics.map((x) => x[0]) : h.antiques).slice(0, 3).map((a) => ico(a, "", "mini-ico")).join("")}<span>${h.souvenirs.slice(0, 2).map((x) => esc(x.name)).join(", ")}</span></div>
             </div>
             <div class="wr">${s ? `<b class="${wrClass(s.wr)}">${pct(s.wr)}</b><span>${signed(s.str)}</span>` : `<b>${signed(h.rating)}</b>`}</div>
           </div>`;
@@ -290,7 +323,7 @@
         </div>`;
       }
 
-      html += `<h2 class="sec">Реликвии — порядок сборки</h2>
+      html += `<h2 class="sec">Реликвии — совет гида</h2>
         <div class="ant-steps">${h.antiques.map((a, i) => `
           <div class="ant-step" data-ant="${esc(a)}">
             <span class="ant-n">${i + 1}</span>${ico(a, "◆", "ant-img")}
@@ -315,17 +348,10 @@
             <div><div class="souv-name">${esc(x.name)}</div><div class="souv-skill">${esc(x.skill)}</div><div class="souv-text">${esc(x.text)}</div></div>
           </div>`).join("")}</div>`;
 
-      if (s && s.items.length) {
-        html += `<h2 class="sec">Что собирают победители</h2>
-          <div class="card" style="padding:6px 12px">${s.items.map(([key, name, share, wr, ev]) => `
-            <div class="item-row">
-              <img src="${CDN}items/${key}.png" alt="" loading="lazy">
-              <div class="item-mid"><div class="item-name">${esc(name)}${ev ? ` <span class="pill red">ивент</span>` : ""}</div><div class="bar"><i style="width:${share}%"></i></div></div>
-              <div class="item-end"><b>${Math.round(share)}%</b><span>побед ${pct(wr)}</span></div>
-            </div>`).join("")}
-          </div>
-          <div class="small" style="margin:6px 4px 0">Доля забегов длиннее 30 минут, где у героя был предмет${s.sample ? ` (выборка: ${num(s.sample)} забегов)` : ""}.</div>`;
-      }
+      const wn = winsOf(h.img).n;
+      html += `<h2 class="sec">Реликвии — что берут победители</h2>${takeList(h, "relics")}
+        <h2 class="sec">Сувениры — что берут победители</h2>${takeList(h, "souv")}
+        <div class="small" style="margin:6px 4px 0">«${wn ? `N/${wn}` : "N"}» — в скольких выигранных забегах на ${esc(h.name)} игрок собрал реликвию или взял сувенир (матчи, которые игроки сами загружают на midwaymadness.org). «Реплеи» — винрейт по разбору ${S.replays || 155} реплеев dotacounterpick.com. Данных пока мало: смотри на число забегов.</div>`;
 
       if (s && s.partners.length) {
         html += `<h2 class="sec">Лучшие напарники</h2>
@@ -343,24 +369,27 @@
     },
 
     antiques() {
-      const cats = ["Все", ...new Set(G.antiques.map((a) => a.cat))];
+      const cats = ["Все", "Популярные", ...new Set(G.antiques.map((a) => a.cat))];
       const cur = PAGES._antCat || "Все";
-      const list = G.antiques.filter((a) => cur === "Все" || a.cat === cur);
+      const W = winsOf(null).n || 1;
+      let list = G.antiques.filter((a) => cur === "Все" || cur === "Популярные" || a.cat === cur);
+      if (cur === "Популярные") list = [...list].sort((a, b) => winCount(null, "relics", b.name) - winCount(null, "relics", a.name));
+      const wtag = (name) => { const c = winCount(null, "relics", name); return `<span class="small" style="display:block;font-weight:500">${c ? `у ${Math.round(c / W * 100)}% победителей` : "нет в сборках"}</span>`; };
       return `
-        <div class="note" style="margin:0 4px 10px">Собираются из предметов лавки прямо в забеге. Нажми на реликвию — рецепт и статы.</div>
+        <div class="note" style="margin:0 4px 10px">Собираются из предметов лавки прямо в забеге. Нажми на реликвию — рецепт и статы. «У N% победителей» — доля из ${winsOf(null).n} выигранных забегов, загруженных игроками на midwaymadness.org.</div>
         <div class="filters">${cats.map((c) => `<button class="f ${c === cur ? "on" : ""}" data-antcat="${c}">${c}</button>`).join("")}</div>
         <div class="stack">${list.map((a) => `
           <div class="row" data-ant="${esc(a.name)}">
             ${ico(a.name, "◆", "row-img")}
             <div class="row-main"><div class="row-title">${esc(a.name)}</div><div class="row-sub">${esc(a.cat)} · ${esc(a.short)}</div></div>
-            <div class="row-end">${num(a.cost)}</div>
+            <div class="row-end" style="text-align:right">${num(a.cost)}${wtag(a.name)}</div>
           </div>`).join("")}</div>
         <h2 class="sec">Промежуточные компоненты</h2>
         <div class="stack">${G.components.map((c) => `
           <div class="row" data-ant="${esc(c.name)}">
             ${ico(c.name, "◆", "row-img")}
             <div class="row-main"><div class="row-title">${esc(c.name)}</div><div class="row-sub">→ ${esc(c.into)}</div></div>
-            <div class="row-end">${num(c.cost)}</div>
+            <div class="row-end" style="text-align:right">${num(c.cost)}${wtag(c.name)}</div>
           </div>`).join("")}</div>`;
     },
 
@@ -371,7 +400,7 @@
           <button class="hp-btn on" data-h=""><div class="all">∗</div><span>Все</span></button>
           ${heroes.map((h) => `<button class="hp-btn" data-h="${h.img}">${img(h.img, "")}<span>${esc(h.name)}</span></button>`).join("")}
         </div>
-        <div class="filters" id="sType">${[["", "Все"], ["x", "Личные"], ["s", "Общие"]].map(([k, n], i) => `<button class="f ${i ? "" : "on"}" data-t="${k}">${n}</button>`).join("")}
+        <div class="filters" id="sType">${[["", "Все"], ["x", "Личные"], ["s", "Общие"], ["p", "Популярные у победителей"]].map(([k, n], i) => `<button class="f ${i ? "" : "on"}" data-t="${k}">${n}</button>`).join("")}
           <span style="width:8px;flex:none"></span>
           ${["Атака", "Способности", "Выживание", "Призыв", "Контроль", "Мобильность", "Экономика"].map((c) => `<button class="f" data-tag="${c}">${c}</button>`).join("")}</div>
         <input class="search" id="sSearch" placeholder="Поиск: сувенир, способность, эффект">
@@ -469,12 +498,14 @@
     const q = $("#sSearch");
     function draw() {
       const text = q.value.trim().toLowerCase();
-      const list = (hero ? [...all].sort((a, b) => b.ex - a.ex) : all).filter((s) =>
-        (!type || (type === "x" ? s.ex : !s.ex)) &&
+      const wc = (n) => winCount(hero || null, "souv", n);
+      const base = type === "p" ? [...all].sort((a, b) => wc(b.name) - wc(a.name)) : hero ? [...all].sort((a, b) => b.ex - a.ex) : all;
+      const list = base.filter((s) =>
+        (!type || type === "p" || (type === "x" ? s.ex : !s.ex)) &&
         (!tag || s.tags.includes(tag)) &&
         (!hero || s.heroes.includes(hero)) &&
         (!text || (s.name + " " + s.skill + " " + s.text + " " + s.heroName).toLowerCase().includes(text)));
-      $("#sCount").textContent = `${list.length} сувенир(ов)` + (hero ? ` · доступны ${mmName[hero]}` : "");
+      $("#sCount").textContent = `${list.length} сувенир(ов)` + (hero ? ` · доступны ${mmName[hero]}` : "") + ` · справа — в скольких из ${winsOf(hero || null).n} выигранных забегов его взяли`;
       $("#sList").innerHTML = list.length ? list.slice(0, 200).map((s) => `
         <div class="row" data-souv="${esc(s.name)}" ${hero ? `data-hero="${hero}"` : ""}>
           ${ico(s.name, "◆", "souv-img round")}
@@ -483,7 +514,7 @@
             <div class="souv-skill">${s.ex ? `Личный · ${esc(s.heroName)}${s.skill ? " · " + esc(s.skill) : ""}` : `Общий · ${s.tags.slice(0, 2).map(esc).join(", ")}`}</div>
             <div class="row-sub">${esc(s.text)}</div>
           </div>
-          ${s.ex ? "" : `<div class="row-end" title="Скольким героям доступен">${s.n}<span class="small"> гер.</span></div>`}
+          <div class="row-end" style="text-align:right" title="В скольких выигранных забегах взяли">${wc(s.name)}<span class="small" style="display:block;font-weight:500">побед. сборок</span></div>
         </div>`).join("") : `<div class="empty">Ничего не найдено</div>`;
     }
     q.oninput = draw;

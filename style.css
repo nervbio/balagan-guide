@@ -212,7 +212,11 @@ h2.sec .cnt { color: var(--faint); letter-spacing: .5px; font-weight: 500; text-
 /* предметы победителей */
 .item-row { display: flex; align-items: center; gap: 11px; padding: 8px 0; }
 .item-row + .item-row { border-top: 1px solid var(--line); }
-.item-row img { width: 52px; height: 38px; border-radius: 5px; object-fit: cover; flex: none; border: 1px solid #3a2f27; }
+.item-row img, .item-row .ico-fb { width: 52px; height: 38px; border-radius: 5px; object-fit: cover; flex: none; border: 1px solid #3a2f27; }
+.item-row img.round { width: 42px; height: 42px; border-radius: 50%; margin: 0 5px; }
+.item-row .small b { font-weight: 700; }
+.item-end small { font-size: 12px; color: var(--faint); font-weight: 500; }
+.item-row.link:hover .item-name { color: var(--brass); }
 .item-mid { flex: 1; min-width: 0; }
 .item-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
 .item-end { text-align: right; flex: none; min-width: 74px; }

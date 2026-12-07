@@ -33,12 +33,11 @@
   const BANNERS = {
     tiers: ["banner_tiers.jpg", "Тир-лист героев", "Кого брать в «Балаган безумия»"],
     antiques: ["banner_antiques.jpg", "Реликвии", "21 реликвия · рецепты и статы"],
-    souvenirs: ["banner_souvenirs.jpg", "Сувениры", "176 сувениров · личные и общие"],
+    souvenirs: ["banner_souvenirs.jpg", "Сувениры", "139 сувениров · личные и общие"],
     bosses: ["banner_bosses.jpg", "Боссы", "Автоматоны и Кольяччи"],
     enemies: ["banner_enemies.jpg", "Элитные враги", "Модификаторы и как с ними бороться"],
     rules: ["banner_rules.jpg", "Правила", "Маршрут, жизни, сложности, прокачка"],
     rewards: ["banner_rewards.jpg", "Награды", "Достижения и косметика"],
-    ch2: ["banner_ch2.jpg", "Глава 2", "9 новых героев · The Summoning"],
   };
   const banner = (page) => {
     const b = BANNERS[page];
@@ -79,11 +78,10 @@
     enemies: '<path d="M12 3a8 8 0 0 0-8 8c0 3 2 4.5 3 5v3h10v-3c1-.5 3-2 3-5a8 8 0 0 0-8-8z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 19v-2M14 19v-2"/>',
     rules: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M9 9h7M9 13h7M9 17h4"/>',
     rewards: '<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5"/><path d="m12 11 .9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z"/>',
-    ch2: '<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   };
   const TABS = [
     ["tiers", "Тиры"], ["antiques", "Реликвии"], ["souvenirs", "Сувениры"], ["bosses", "Боссы"],
-    ["enemies", "Враги"], ["rules", "Правила"], ["rewards", "Награды"], ["ch2", "Глава 2"],
+    ["enemies", "Враги"], ["rules", "Правила"], ["rewards", "Награды"],
   ];
   const tabs = $("#tabs");
   tabs.innerHTML = TABS.map(([id, t]) => `<button class="tab" data-id="${id}"><svg viewBox="0 0 24 24">${SVG[id]}</svg>${t}</button>`).join("");
@@ -173,10 +171,8 @@
   // ---------- сувениры: общий справочник ----------
   const personal = {}; // name -> {hero, skill, text}
   G.heroes.forEach((h) => h.souvenirs.forEach((s) => (personal[s.name] = { hero: h.name, heroImg: h.img, skill: s.skill, text: s.text })));
-  G.chapter2.heroes.forEach((h) => h.souvenirs.forEach(([n, s, t]) => (personal[n] = { hero: h.name, heroImg: h.img, skill: s, text: t, ch2: true })));
   const mmName = {}; // mm id → имя героя
   G.heroes.forEach((h) => (mmName[h.img] = h.name));
-  G.chapter2.heroes.forEach((h) => (mmName[h.img] = h.name));
   const sharedRu = Object.fromEntries(G.sharedSouvenirs.map((s) => [s.name, s.text]));
   const souvText = (name) => (personal[name] && personal[name].text) || (S.souv[name] && S.souv[name].ru) || sharedRu[name] || (S.souv[name] && S.souv[name].en) || "";
 
@@ -258,7 +254,6 @@
           }).join("")}</div>
         </div>`).join("");
       html += `</div><div class="box" style="margin-top:12px">${esc(G.firstUnlock)}</div>`;
-      html += `<div class="box link" style="margin-top:8px" data-go="ch2">Скоро 9 новых героев — <b>Глава 2</b> ›</div>`;
       return html;
     },
 
@@ -368,7 +363,7 @@
     },
 
     souvenirs() {
-      const heroes = [...G.heroes, ...G.chapter2.heroes.map((h) => ({ ...h, ch2: true }))];
+      const heroes = G.heroes;
       return `
         <div class="hpick" id="sHero">
           <button class="hp-btn on" data-h=""><div class="all">∗</div><span>Все</span></button>
@@ -434,18 +429,6 @@
         }).join("")}</div>`).join("");
     },
 
-    ch2() {
-      const c = G.chapter2;
-      return `
-        <div class="box"><b>${esc(c.title)}</b><br>${esc(c.text)}</div>
-        ${c.heroes.map((h) => `
-          <h2 class="sec">${esc(h.name)}</h2>
-          <div class="card">
-            ${img(h.img, "hero-img")}
-            <div class="stack" style="margin-top:10px">${h.souvenirs.map(([n, s, t]) => `
-              <div class="souv link" data-souv="${esc(n)}">${ico(n, "◆", "souv-img round")}<div><div class="souv-name">${esc(n)}</div><div class="souv-skill">${esc(s)}</div><div class="souv-text">${esc(t)}</div></div></div>`).join("")}</div>
-          </div>`).join("")}`;
-    },
   };
 
   document.addEventListener("click", (e) => {

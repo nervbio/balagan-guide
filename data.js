@@ -491,4 +491,15 @@ window.GUIDE = {
     { group: "Победы над Кольяччи", items: ["Победить на «Клоуне» — набор Puppet King для Ringmaster", "Победить на «Джокере»", "Победить на «Шуте»", "Победить на «Арлекине»", "Победить на «Короле-кукловоде» — полные награды"] },
     { group: "Коллекция", items: ["Набрать 80 очков улучшений — вард Dark Carnival", "Собрать все реликвии (Trident не считается)", "Скрытое: Cosmic Chaos Baby Roshan — условия пока не подтверждены"] },
   ],
+
+  // Глава 2 — только анонс героев. Их сувениры не показываем, пока глава не вышла.
+  chapter2: {
+    title: "Глава 2 · The Summoning",
+    text: "Во второй главе добавят 9 героев, каждый по 100 шестерёнок. Дата пока не объявлена. Сувениры и разборы новых героев появятся в гиде, когда глава выйдет.",
+    heroes: [
+      { name: "Invoker", img: "invoker" }, { name: "Arc Warden", img: "arc_warden" }, { name: "Dazzle", img: "dazzle" },
+      { name: "Mars", img: "mars" }, { name: "Oracle", img: "oracle" }, { name: "Keeper of the Light", img: "keeper_of_the_light" },
+      { name: "Spirit Breaker", img: "spirit_breaker" }, { name: "Ursa", img: "ursa" }, { name: "Windranger", img: "windrunner" },
+    ],
+  },
 };

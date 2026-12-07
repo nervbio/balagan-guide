@@ -38,6 +38,7 @@
     enemies: ["banner_enemies.jpg", "Элитные враги", "Модификаторы и как с ними бороться"],
     rules: ["banner_rules.jpg", "Правила", "Маршрут, жизни, сложности, прокачка"],
     rewards: ["banner_rewards.jpg", "Награды", "Достижения и косметика"],
+    ch2: ["banner_ch2.jpg", "Глава 2", "9 новых героев · The Summoning"],
   };
   const banner = (page) => {
     const b = BANNERS[page];
@@ -77,11 +78,12 @@
     bosses: '<path d="M4 17 3 7l5 4 4-6 4 6 5-4-1 10z"/><path d="M4 20h16"/>',
     enemies: '<path d="M12 3a8 8 0 0 0-8 8c0 3 2 4.5 3 5v3h10v-3c1-.5 3-2 3-5a8 8 0 0 0-8-8z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 19v-2M14 19v-2"/>',
     rules: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M9 9h7M9 13h7M9 17h4"/>',
+    ch2: '<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     rewards: '<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5"/><path d="m12 11 .9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z"/>',
   };
   const TABS = [
     ["tiers", "Тиры"], ["antiques", "Реликвии"], ["souvenirs", "Сувениры"], ["bosses", "Боссы"],
-    ["enemies", "Враги"], ["rules", "Правила"], ["rewards", "Награды"],
+    ["enemies", "Враги"], ["rules", "Правила"], ["rewards", "Награды"], ["ch2", "Глава 2"],
   ];
   const tabs = $("#tabs");
   tabs.innerHTML = TABS.map(([id, t]) => `<button class="tab" data-id="${id}"><svg viewBox="0 0 24 24">${SVG[id]}</svg>${t}</button>`).join("");
@@ -254,6 +256,7 @@
           }).join("")}</div>
         </div>`).join("");
       html += `</div><div class="box" style="margin-top:12px">${esc(G.firstUnlock)}</div>`;
+      html += `<div class="box link" style="margin-top:8px" data-go="ch2">Скоро 9 новых героев — <b>Глава 2</b> ›</div>`;
       return html;
     },
 
@@ -427,6 +430,15 @@
           const k = rewardIcon(i);
           return `<div class="row static"><img class="${k.startsWith("img/") ? "reward-img" : "sq-img"}" src="${iconSrc(k)}" alt="" loading="lazy"><div class="row-main"><div class="row-title" style="font-weight:500">${esc(i)}</div></div></div>`;
         }).join("")}</div>`).join("");
+    },
+
+    ch2() {
+      const c = G.chapter2;
+      return `
+        <div class="box"><b>${esc(c.title)}</b><br>${esc(c.text)}</div>
+        <h2 class="sec">Новые герои</h2>
+        <div class="comp-heroes" style="grid-template-columns:repeat(3,1fr);gap:8px">${c.heroes.map((h) => `
+          <div style="cursor:default">${img(h.img, "")}${esc(h.name)}</div>`).join("")}</div>`;
     },
 
   };

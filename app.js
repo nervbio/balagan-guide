@@ -13,6 +13,16 @@
   const heroImg = (key) => `https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${key}.png`;
   const img = (key, cls) => `<img class="${cls}" src="${heroImg(key)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
   const num = (n) => n.toLocaleString("ru-RU");
+  // иконка предмета/способности по названию; если нет — запасной значок
+  const ICONS = window.ICONS || {};
+  const iconKey = (name) => ICONS[name] || (/^Свиток/.test(name) ? "items/recipe" : null);
+  const ico = (name, fallback = "🎁", cls = "ico") => {
+    const k = iconKey(name);
+    return k
+      ? `<img class="${cls}" src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/${k}.png" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${fallback}'))">`
+      : `<span class="${cls} ico-fb">${fallback}</span>`;
+  };
+  const chipIco = (name) => (iconKey(name) ? ico(name, "", "chip-ico") : "");
   const heroById = Object.fromEntries(G.heroes.map((h) => [h.id, h]));
   const antByName = Object.fromEntries(G.antiques.map((a) => [a.name, a]));
   const catIcon = { "Атака": "🗡️", "Магия": "🔮", "Танк": "🛡️", "Поддержка": "💚", "Универсал": "🔱", "Способности": "✨", "Выживание": "❤️", "Личный": "⭐" };
@@ -74,7 +84,7 @@
     if (!a) return;
     const users = G.heroes.filter((h) => h.antiques.includes(name));
     openSheet(`
-      <h3>${esc(a.name)}</h3>
+      <div class="sheet-head">${ico(a.name, "⚒️", "sheet-img")}<h3>${esc(a.name)}</h3></div>
       <div class="chips" style="margin:6px 0 12px">
         ${a.cat ? `<span class="pill">${catIcon[a.cat] || ""} ${a.cat}</span>` : `<span class="pill">Компонент → ${esc(a.into)}</span>`}
         <span class="pill cog">💰 ${num(a.cost)}</span>
@@ -84,7 +94,7 @@
       <h2 class="sec">Рецепт</h2>
       <div class="build">${a.recipe.map((r) => {
         const isAnt = G.components.some((c) => c.name === r);
-        return `<span class="chip" ${isAnt ? `data-ant="${esc(r)}"` : ""}>${esc(r)}${isAnt ? " ›" : ""}</span>`;
+        return `<span class="chip" ${isAnt ? `data-ant="${esc(r)}"` : ""}>${chipIco(r)}${esc(r)}${isAnt ? " ›" : ""}</span>`;
       }).join('<span class="arrow">+</span>')}</div>
       ${users.length ? `<h2 class="sec">Кто собирает</h2><div class="chips">${users.map((h) => `<span class="chip" data-go="hero/${h.id}" style="cursor:pointer">${esc(h.name)}</span>`).join("")}</div>` : ""}
     `);
@@ -107,7 +117,7 @@
             <div class="hero-info">
               <div class="hero-name">${esc(h.name)} ${costTag(h.cost)}</div>
               <div class="hero-role">${esc(h.role)}</div>
-              <div class="hero-items">⭐ ${h.souvenirs.slice(0, 2).map((s) => esc(s.name)).join(", ")}</div>
+              <div class="hero-items">${h.antiques.slice(0, 3).map((a) => ico(a, "", "mini-ico")).join("")}<span>${h.souvenirs.slice(0, 2).map((s) => esc(s.name)).join(", ")}</span></div>
             </div>
             ${ratingTag(h.rating)}
           </div>`).join("");
@@ -149,17 +159,21 @@
         <h2 class="sec">⭐ Личные сувениры</h2>
         <div class="stack">${h.souvenirs.map((s) => `
           <div class="card souv">
-            <div class="souv-ico">⭐</div>
+            ${ico(s.name, "⭐", "souv-img")}
             <div><div class="souv-name">${esc(s.name)}</div><div class="souv-skill">${esc(s.skill)}</div><div class="souv-text">${esc(s.text)}</div></div>
           </div>`).join("")}</div>
 
         <h2 class="sec">⚒️ Реликвии по порядку</h2>
-        <div class="card build">${h.antiques.map((a, i) => `<span class="chip" data-ant="${esc(a)}">${i + 1}. ${esc(a)}</span>`).join('<span class="arrow">→</span>')}</div>
+        <div class="ant-steps">${h.antiques.map((a, i) => `
+          <div class="ant-step" data-ant="${esc(a)}">
+            <span class="ant-n">${i + 1}</span>${ico(a, "⚒️", "ant-img")}
+            <div class="ant-name">${esc(a)}</div>
+          </div>`).join("")}</div>
 
         <h2 class="sec">🎁 Общие сувениры</h2>
-        <div class="card chips">
-          <span class="chip">Основной: <b>${esc(h.picks.main)}</b></span>
-          <span class="chip">Запасной: <b>${esc(h.picks.flex)}</b></span>
+        <div class="stack">
+          ${[["Основной", h.picks.main], ["Запасной", h.picks.flex]].map(([k, n]) => `
+          <div class="card souv">${ico(n, "🎁", "souv-img")}<div><div class="souv-skill">${k}</div><div class="souv-name">${esc(n)}</div></div></div>`).join("")}
         </div>
 
         <h2 class="sec">🎯 Как играть</h2>
@@ -179,14 +193,14 @@
         <div class="filters">${cats.map((c) => `<button class="f ${c === cur ? "on" : ""}" data-antcat="${c}">${catIcon[c] || ""} ${c}</button>`).join("")}</div>
         <div class="stack">${list.map((a) => `
           <div class="row" data-ant="${esc(a.name)}">
-            <div class="row-ico">${catIcon[a.cat] || "⚒️"}</div>
-            <div class="row-main"><div class="row-title">${esc(a.name)}</div><div class="row-sub">${esc(a.short)}</div></div>
+            ${ico(a.name, catIcon[a.cat] || "⚒️", "row-img")}
+            <div class="row-main"><div class="row-title">${esc(a.name)}</div><div class="row-sub">${catIcon[a.cat] || ""} ${esc(a.cat)} · ${esc(a.short)}</div></div>
             <div class="row-end">💰 ${num(a.cost)}</div>
           </div>`).join("")}</div>
         <h2 class="sec">Промежуточные компоненты</h2>
         <div class="stack">${G.components.map((c) => `
           <div class="row" data-ant="${esc(c.name)}">
-            <div class="row-ico">🔩</div>
+            ${ico(c.name, "🔩", "row-img")}
             <div class="row-main"><div class="row-title">${esc(c.name)}</div><div class="row-sub">→ ${esc(c.into)}</div></div>
             <div class="row-end">💰 ${num(c.cost)}</div>
           </div>`).join("")}</div>`;
@@ -205,7 +219,7 @@
     bosses() {
       return `<div class="stack">${G.bosses.map((b) => `
         <div class="card boss">
-          <h3>${esc(b.name)}</h3>
+          <div class="boss-head">${ico(b.name, "👹", "boss-img")}<h3>${esc(b.name)}</h3></div>
           <div class="boss-meta"><span class="pill cog">${esc(b.stage)}</span><span class="pill">${esc(b.base)}</span><span class="pill">${esc(b.kind)}</span><span class="pill"><span class="hp">♥ ${esc(b.hp)}</span></span></div>
           <ul>${b.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
           <div class="tip">${esc(b.tip)}</div>
@@ -255,7 +269,7 @@
           <div class="card">
             ${img(h.img, "hero-img")}
             <div class="stack" style="margin-top:10px">${h.souvenirs.map(([n, s, t]) => `
-              <div class="souv"><div class="souv-ico">⭐</div><div><div class="souv-name">${esc(n)}</div><div class="souv-skill">${esc(s)}</div><div class="souv-text">${esc(t)}</div></div></div>`).join("")}</div>
+              <div class="souv">${ico(n, "⭐", "souv-img")}<div><div class="souv-name">${esc(n)}</div><div class="souv-skill">${esc(s)}</div><div class="souv-text">${esc(t)}</div></div></div>`).join("")}</div>
           </div>`).join("")}`;
     },
   };
@@ -288,7 +302,7 @@
       $("#sCount").textContent = `${list.length} сувенир(ов)` + (hero ? ` · личные для ${hero} + общие` : "");
       $("#sList").innerHTML = list.length ? list.map((s) => `
         <div class="card souv">
-          <div class="souv-ico">${catIcon[s.cat] || "🎁"}</div>
+          ${ico(s.name, catIcon[s.cat] || "🎁", "souv-img")}
           <div>
             <div class="souv-name">${esc(s.name)}</div>
             <div class="souv-skill">${s.hero ? esc(s.hero) + (s.skill ? " · " + esc(s.skill) : "") : "Общий · " + esc(s.cat)}</div>

@@ -256,7 +256,6 @@
           }).join("")}</div>
         </div>`).join("");
       html += `</div><div class="box" style="margin-top:12px">${esc(G.firstUnlock)}</div>`;
-      html += `<div class="box link" style="margin-top:8px" data-go="ch2">Скоро 9 новых героев — <b>Глава 2</b> ›</div>`;
       return html;
     },
 

@@ -350,6 +350,18 @@
             <div><div class="souv-name">${esc(x.name)}</div><div class="souv-skill">${esc(x.skill)}</div><div class="souv-text">${esc(x.text)}</div></div>
           </div>`).join("")}</div>`;
 
+      if (s && s.items.length) {
+        html += `<h2 class="sec">Что собирают победители</h2>
+          <div class="card" style="padding:6px 12px">${s.items.map(([key, name, share, wr, ev]) => `
+            <div class="item-row">
+              <img src="${CDN}items/${key}.png" alt="" loading="lazy">
+              <div class="item-mid"><div class="item-name">${esc(name)}${ev ? ` <span class="pill red">ивент</span>` : ""}</div><div class="bar"><i style="width:${share}%"></i></div></div>
+              <div class="item-end"><b>${Math.round(share)}%</b><span>побед ${pct(wr)}</span></div>
+            </div>`).join("")}
+          </div>
+          <div class="small" style="margin:6px 4px 0">Предметы лавки у ${esc(h.name)}: процент — в какой доле забегов длиннее 30 минут он был собран${s.sample ? ` (выборка: ${num(s.sample)} забегов)` : ""}, «побед» — винрейт с ним. Данные dotacounterpick.com.</div>`;
+      }
+
       const wn = winsOf(h.img).n;
       html += `<h2 class="sec">Реликвии — что берут победители</h2>${takeList(h, "relics")}
         <h2 class="sec">Сувениры — что берут победители</h2>${takeList(h, "souv")}

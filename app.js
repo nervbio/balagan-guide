@@ -450,6 +450,8 @@
     rules() {
       return `
         <div class="box"><b>Как открыть:</b> ${esc(G.howToOpen)}</div>
+        ${G.patch ? `<h2 class="sec">${esc(G.patch.title)}</h2>
+        <div class="card" style="padding:12px 16px"><ul class="tips" style="margin:0">${G.patch.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
         <h2 class="sec">Маршрут забега</h2>
         <div class="card note" style="color:var(--text)">${esc(G.route)}</div>
         <h2 class="sec">Правила</h2>

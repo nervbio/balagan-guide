@@ -34,13 +34,13 @@
 
   const BANNERS = {
     tiers: ["banner_tiers.jpg", "Тир-лист героев", "Кого брать в «Балаган безумия»"],
-    antiques: ["banner_antiques.jpg", "Реликвии", "21 реликвия · рецепты и статы"],
-    souvenirs: ["banner_souvenirs.jpg", "Сувениры", "139 сувениров · личные и общие"],
+    antiques: ["banner_antiques.jpg", "Реликвии", "25 реликвий · рецепты и статы"],
+    souvenirs: ["banner_souvenirs.jpg", "Сувениры", `${Object.keys(S.souv).length || 184} сувениров · личные и общие`],
     bosses: ["banner_bosses.jpg", "Боссы", "Автоматоны и Кольяччи"],
     enemies: ["banner_enemies.jpg", "Элитные враги", "Модификаторы и как с ними бороться"],
     rules: ["banner_rules.jpg", "Правила", "Маршрут, жизни, сложности, прокачка"],
     rewards: ["banner_rewards.jpg", "Награды", "Достижения и косметика"],
-    ch2: ["banner_ch2.jpg", "Глава 2", "9 новых героев · The Summoning"],
+    ch2: ["banner_ch2.jpg", "Глава 2", "11 новых героев · вышла 9 декабря"],
   };
   const banner = (page) => {
     const b = BANNERS[page];
@@ -80,7 +80,7 @@
     bosses: '<path d="M4 17 3 7l5 4 4-6 4 6 5-4-1 10z"/><path d="M4 20h16"/>',
     enemies: '<path d="M12 3a8 8 0 0 0-8 8c0 3 2 4.5 3 5v3h10v-3c1-.5 3-2 3-5a8 8 0 0 0-8-8z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 19v-2M14 19v-2"/>',
     rules: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 4a2 2 0 0 0-2 2v2h2M9 9h7M9 13h7M9 17h4"/>',
-    ch2: '<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    ch2: '<rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/>',
     rewards: '<circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5"/><path d="m12 11 .9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.4 2.1-.3z"/>',
   };
   const TABS = [
@@ -276,7 +276,7 @@
               <div class="hero-role">${esc(h.role)}</div>
               <div class="hero-items">${(winsOf(h.img).relics.length >= 2 ? winsOf(h.img).relics.map((x) => x[0]) : h.antiques).slice(0, 3).map((a) => ico(a, "", "mini-ico")).join("")}<span>${h.souvenirs.slice(0, 2).map((x) => esc(x.name)).join(", ")}</span></div>
             </div>
-            <div class="wr">${s ? `<b class="${wrClass(s.wr)}">${pct(s.wr)}</b><span>${signed(s.str)}</span>` : `<b>${signed(h.rating)}</b>`}</div>
+            <div class="wr">${s ? `<b class="${wrClass(s.wr)}">${pct(s.wr)}</b><span>${signed(s.str)}</span>` : h.tier === "N" ? `<span>новый</span>` : `<b>${signed(h.rating)}</b>`}</div>
           </div>`;
         }).join("");
         html += `</div>`;
@@ -306,7 +306,7 @@
           <img class="render" src="img/renders/${h.img}.webp" alt="" onerror="this.outerHTML='<img class=portrait src=${heroImg(h.img)} alt>'">
           <button class="back" data-back aria-label="Назад">‹</button>
           <div class="over">
-            <div class="chips"><span class="pill" style="background:${tierColor[t]};color:#120c0a">${t}-тир</span>${costTag(h.cost)}</div>
+            <div class="chips"><span class="pill" style="background:${tierColor[t]};color:#120c0a">${t === "N" ? "Новый · статистики нет" : `${t}-тир`}</span>${h.ch === 2 ? `<span class="pill">Глава 2</span>` : ""}${costTag(h.cost)}</div>
             <h1>${esc(h.name)}</h1>
             <div class="role">${esc(h.role)}</div>
           </div>
@@ -481,8 +481,12 @@
       return `
         <div class="box"><b>${esc(c.title)}</b><br>${esc(c.text)}</div>
         <h2 class="sec">Новые герои</h2>
-        <div class="comp-heroes" style="grid-template-columns:repeat(3,1fr);gap:8px">${c.heroes.map((h) => `
-          <div style="cursor:default">${img(h.img, "")}${esc(h.name)}</div>`).join("")}</div>`;
+        <div class="comp-heroes" style="grid-template-columns:repeat(3,1fr);gap:8px">${c.heroes.map((id) => {
+          const h = heroById[id];
+          return `<div data-go="hero/${id}">${img(h.img, "")}${esc(h.name)}</div>`;
+        }).join("")}</div>
+        ${G.patch ? `<h2 class="sec">${esc(G.patch.title)}</h2>
+        <div class="card" style="padding:12px 16px"><ul class="tips" style="margin:0">${G.patch.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}`;
     },
 
   };

@@ -4,7 +4,7 @@
 
 window.GUIDE = {
   updated: "08.12.2026",
-  statsSource: "dotacounterpick.com · 5,2 млн забегов",
+  statsSource: "dotacounterpick.com · 6,7 млн забегов",
 
   tiers: [
     { id: "S", title: "Имба — бери первым", color: "#e0526f" },

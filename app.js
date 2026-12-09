@@ -561,3 +561,20 @@
   window.addEventListener("hashchange", route);
   route();
 })();
+
+// Telegram держит страницу в кэше: если на сайте уже новая сборка — перезагружаемся на неё.
+(function checkFresh() {
+  const mine = ((document.querySelector('script[src*="app.js"]') || {}).src || "").match(/v=([\w.-]+)/);
+  if (!mine) return;
+  fetch("index.html?t=" + Date.now(), { cache: "no-store" })
+    .then((r) => r.text())
+    .then((t) => {
+      const live = t.match(/app\.js\?v=([\w.-]+)/);
+      if (!live || live[1] === mine[1]) return;
+      const key = "reloaded-" + live[1];
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+      location.replace(location.pathname + "?v=" + live[1] + location.hash);
+    })
+    .catch(() => {});
+})();

@@ -350,6 +350,26 @@
             <div><div class="souv-name">${esc(x.name)}</div><div class="souv-skill">${esc(x.skill)}</div><div class="souv-text">${esc(x.text)}</div></div>
           </div>`).join("")}</div>`;
 
+      const gd = (G.guides || {})[h.id];
+      if (gd) {
+        html += `<h2 class="sec">Гайд · прокачка</h2>
+          <div class="card guide-text">${esc(gd.skills)}</div>
+          <h2 class="sec">Гайд · пути сборки</h2>
+          <div class="stack">${gd.paths.map((p, i) => `
+            <div class="card guide-path">
+              <div class="gp-title"><span class="ant-n">${i + 1}</span>${esc(p.title)}</div>
+              <div class="guide-text">${esc(p.text)}</div>
+              <div class="gp-label">Сувениры</div>
+              <div class="sicons">${p.souv.map((x) => `<button class="sic${personal[x] ? " ex" : ""}" data-souv="${esc(x)}" data-hero="${h.img}" title="${esc(x)}">${ico(x, "◆", "")}</button>`).join("")}</div>
+              <div class="gp-label">Реликвии</div>
+              <div class="gp-ants">${p.ant.map((a) => `<div class="gp-ant" data-ant="${esc(a)}">${ico(a, "◆", "mini-ico")}<span>${esc(a)}</span></div>`).join("")}</div>
+            </div>`).join("")}</div>
+          <h2 class="sec">Гайд · связки</h2>
+          <div class="card"><ul class="tips">${gd.combos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <h2 class="sec">Гайд · порядок реликвий</h2>
+          <div class="card guide-text">${esc(gd.build)}</div>`;
+      }
+
       if (s && s.items.length) {
         html += `<h2 class="sec">Что собирают победители</h2>
           <div class="card" style="padding:6px 12px">${s.items.map(([key, name, share, wr, ev]) => `

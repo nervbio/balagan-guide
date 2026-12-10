@@ -561,6 +561,481 @@ window.GUIDE = {
     },
   ],
 
+  guides: {
+    "invoker": {
+      "skills": "Exort — первым: от него зависят урон Chaos Meteor и Sun Strike. Wex — вторым: метеор катится дальше, а E.M.P. возвращает ману за каждого задетого врага. Quas — последним, если не идёте через Cold Snap.",
+      "paths": [
+        {
+          "title": "Метеоры и Sun Strike",
+          "text": "Основной путь. Tarak's Triune Orb даёт три метеора, Sol Apex Mirror — два заряда Sun Strike с поджогом. Метеоры чистят толпу, Sun Strike добивает капитанов.",
+          "souv": [
+            "Tarak's Triune Orb",
+            "Sol Apex Mirror",
+            "Aggron's Lucky Tibia",
+            "Frostburn Skull",
+            "Grand Magus Staff"
+          ],
+          "ant": [
+            "Spell Prism",
+            "Timeless Relic",
+            "Devil's Will"
+          ]
+        },
+        {
+          "title": "Огненные атаки",
+          "text": "Gaster's Focusing Lens превращает атаки под Alacrity в огненные шары насквозь. Нужны скорость атаки и сувениры, срабатывающие от атак.",
+          "souv": [
+            "Gaster's Focusing Lens",
+            "Lightning General's Hat",
+            "Olympian Gauntlets",
+            "Side Gunner"
+          ],
+          "ant": [
+            "Treads of Ermacor",
+            "Ballista",
+            "Apex"
+          ]
+        }
+      ],
+      "combos": [
+        "Aggron's Lucky Tibia + Tarak's Triune Orb: метеор без перезарядки — ещё три метеора подряд.",
+        "Ultimyr Hellchains цепляется к любому дебаффу: Cold Snap, Tornado и поджог метеора его вешают.",
+        "E.M.P. по толпе перед метеорами — мана возвращается за каждого задетого."
+      ],
+      "build": "Spell Prism первой (Quickening Charm → Ultimate Orb): перезарядка решает всё. Затем Timeless Relic через Fairy's Trinket, в конце Devil's Will."
+    },
+    "arc": {
+      "skills": "Magnetic Field и Flux — первыми, Tempest Double — при каждой возможности (с Attunement Core — с 1 уровня). Runic Infusion — способность события: призывает случайные руны (реген, двойной урон, арканная, скорость, щит) с укороченным действием.",
+      "paths": [
+        {
+          "title": "Стрелок с полем",
+          "text": "Double Bubble даёт два поля, их бонусы складываются. Двойник копирует ваши предметы, поэтому сувениры на атаку работают вдвое.",
+          "souv": [
+            "Double Bubble",
+            "Attunement Core",
+            "Gatling Core",
+            "Flightless Tachi",
+            "Shodo Tanto"
+          ],
+          "ant": [
+            "Ballista",
+            "Watcher's Gaze",
+            "Treads of Ermacor"
+          ]
+        },
+        {
+          "title": "Flux и молнии",
+          "text": "Flux Capacitor бьёт всех вокруг цели, Blastfire Wraith каждые 3 атаки бросает Spark Wraith. Долгие дебаффы Flux держат яды и цепи.",
+          "souv": [
+            "Flux Capacitor",
+            "Blastfire Wraith",
+            "King's Pincer",
+            "Ultimyr Hellchains",
+            "Frostburn Skull"
+          ],
+          "ant": [
+            "Spell Prism",
+            "Timeless Relic",
+            "Khanda"
+          ]
+        }
+      ],
+      "combos": [
+        "Двойник без штрафов (Attunement Core) — второй полноценный герой со всеми предметами.",
+        "Double Bubble: стойте в полях вместе с двойником — бонусы всех полей складываются.",
+        "King's Pincer + Flux: Flux висит долго, яд не спадает."
+      ],
+      "build": "Treads of Ermacor рано (Power Treads + Vambrace), затем Ballista через Enchanted Quiver и Dragon Lance."
+    },
+    "dazzle": {
+      "skills": "Shadow Wave — первым, это и лечение, и урон. Poison Touch — вторым. Shallow Grave — по уровню, пока нет Gravedigger's Cloak. Nothl Projection усиливает остальные способности: Poison Touch накладывает хекс, Shallow Grave лечит по окончании.",
+      "paths": [
+        {
+          "title": "Лекарь",
+          "text": "Dezun Charm вешает барьер к каждому Shadow Wave, Circlet превращает лечение в урон. Команда живёт, враги вокруг горят.",
+          "souv": [
+            "Dezun Charm",
+            "Circlet of the Omniscience",
+            "Fundamental Threads",
+            "Frogling Bell",
+            "Gravedigger's Cloak"
+          ],
+          "ant": [
+            "Wand of the Brine",
+            "Spell Prism",
+            "Arcanist's Armor"
+          ]
+        },
+        {
+          "title": "Яд и атаки",
+          "text": "Hexbloom Orchid раскидывает Poison Touch по толпе, Nothl Sigil делает душу быстрым бойцом, который лечит тело.",
+          "souv": [
+            "Hexbloom Orchid",
+            "Nothl Sigil",
+            "Paragon's Hammer",
+            "Zaru'Kina Cape",
+            "Gatling Core"
+          ],
+          "ant": [
+            "Treads of Ermacor",
+            "Watcher's Gaze",
+            "Apex"
+          ]
+        }
+      ],
+      "combos": [
+        "Circlet of the Omniscience + Shadow Wave: каждое лечение бьёт врагов рядом.",
+        "Frogling Bell срабатывает от Shadow Wave и Shallow Grave на союзника.",
+        "Hexbloom Orchid: один удар заражает всю толпу Poison Touch."
+      ],
+      "build": "Spell Prism или Wand of the Brine первыми. Arcanist's Armor — поздняя, 8 250 золота, но даёт барьер всей команде."
+    },
+    "sb": {
+      "skills": "Greater Bash — первым: его урон считается от скорости бега. Charge of Darkness — вторым, он башит всех на пути. Bulldoze — по уровню ради скорости. Nether Strike тоже бьёт Greater Bash текущего уровня.",
+      "paths": [
+        {
+          "title": "Скорость и баши",
+          "text": "Heavy Dice повторяет баш, Imperator's Regalia оставляет клонов-ловушек. Чем быстрее бежите, тем больнее баш.",
+          "souv": [
+            "Heavy Dice",
+            "Imperator's Regalia",
+            "Trample Claws",
+            "Explosive Boots",
+            "Spectral Prowlers"
+          ],
+          "ant": [
+            "Paladin Sword",
+            "Slippers of the Abyss",
+            "Minotaur Horn"
+          ]
+        },
+        {
+          "title": "Рывки по арене",
+          "text": "Frenzied Whistle сам перезапускает Charge по дальним врагам, Planeshifting Gauntlets делают ульту рано и дают эфирность после неё.",
+          "souv": [
+            "Frenzied Whistle",
+            "Planeshifting Gauntlets",
+            "Axe",
+            "King's Pincer",
+            "Veil of Avernus"
+          ],
+          "ant": [
+            "Havoc Hammer",
+            "Giant's Ring",
+            "Spell Prism"
+          ]
+        }
+      ],
+      "combos": [
+        "Heavy Dice + Greater Bash: по капитану это цепочка станов.",
+        "Trample Claws и Explosive Boots заряжаются от пройденного пути — Charge и Bulldoze их кормят.",
+        "Скорость бега = урон баша: всё на скорость усиливает героя."
+      ],
+      "build": "Paladin Sword первой ради вампиризма, затем Slippers of the Abyss (скорость и атака)."
+    },
+    "ursa": {
+      "skills": "Fury Swipes — первым: стаки на боссах держатся дольше обычного. Overpower — вторым. Earthshock — по уровню, пока нет Dirty Claws. Enrage — при каждой возможности.",
+      "paths": [
+        {
+          "title": "Убийца боссов",
+          "text": "Sharp Shredders продлевает Overpower за убийства, Yurnero's Katana и Flightless Tachi добавляют криты и кровотечение.",
+          "souv": [
+            "Sharp Shredders",
+            "Yurnero's Katana",
+            "Flightless Tachi",
+            "Jaw of the Vile",
+            "Zaru'Kina Cape"
+          ],
+          "ant": [
+            "Slippers of the Abyss",
+            "Penta-Edged Sword",
+            "Watcher's Gaze"
+          ]
+        },
+        {
+          "title": "Землетрясение по толпе",
+          "text": "Rampage Paws бьёт Earthshock каждую секунду Enrage, Dirty Claws вешает им Fury Swipes и лечит.",
+          "souv": [
+            "Rampage Paws",
+            "Dirty Claws",
+            "Bear Scout's Sash",
+            "Aziyog Scythe",
+            "Axe"
+          ],
+          "ant": [
+            "Giant's Ring",
+            "Paladin Sword",
+            "Elven Tunic"
+          ]
+        }
+      ],
+      "combos": [
+        "Rampage Paws + Dirty Claws: каждую секунду Enrage вся толпа получает стак Fury Swipes.",
+        "Bear Scout's Sash: медвежата тоже вешают Fury Swipes — стаки растут быстрее.",
+        "Sharp Shredders + Aziyog Scythe: Overpower не кончается, клив растёт с убийствами."
+      ],
+      "build": "Slippers of the Abyss первой (Phase Boots + Mask of Madness), затем Penta-Edged Sword."
+    },
+    "oracle": {
+      "skills": "Purifying Flames — первым: главный урон и лечение. Fate's Edict в событии снижает входящий урон союзнику и имеет заряды. Fortune's End — по уровню. Две способности события: Rain of Destiny (дождь лечит союзников и режет лечение врагам) и Diviner's Deck — каждый этап случайная карта Таро с бонусом (усиление заклинаний, золото, интеллект, лечение, барьер), следующая карта видна заранее.",
+      "paths": [
+        {
+          "title": "Огонь",
+          "text": "Flameweaver's Spark добавляет Purifying Flames к каждому касту, Wheel of Fortune даёт Fortune's End крит на 400%.",
+          "souv": [
+            "Flameweaver's Spark",
+            "Wheel of Fortune",
+            "Frostburn Skull",
+            "Staff of the Scion",
+            "Aggron's Lucky Tibia"
+          ],
+          "ant": [
+            "Timeless Relic",
+            "Spell Prism",
+            "Devil's Will"
+          ]
+        },
+        {
+          "title": "Спасатель",
+          "text": "False Prophet's Manuscripts копит скорость и урон команде до конца этапа, Fatespinner's Threads превращает защиту союзника в урон по толпе.",
+          "souv": [
+            "False Prophet's Manuscripts",
+            "Fatespinner's Threads",
+            "Circlet of the Omniscience",
+            "Frogling Bell",
+            "Fundamental Threads"
+          ],
+          "ant": [
+            "Wand of the Brine",
+            "Arcanist's Armor",
+            "Trickster Cloak"
+          ]
+        }
+      ],
+      "combos": [
+        "Flameweaver's Spark + Aggron's Lucky Tibia: больше кастов — больше бесплатных Purifying Flames.",
+        "Circlet: Purifying Flames на союзника лечит, а лечение бьёт врагов рядом.",
+        "False Prophet's Manuscripts берите рано: бонусы копятся до конца этапа."
+      ],
+      "build": "Spell Prism или Timeless Relic первыми, для пути спасателя — Wand of the Brine и Arcanist's Armor."
+    },
+    "kotl": {
+      "skills": "Illuminate — первым: основной урон по толпе. Chakra Magic — вторым (мана себе и союзнику). Solar Bind — способность события: снижает маг. сопротивление и замедляет тем сильнее, чем больше враг двигается. Bright Speed — пассивка: скорость от интеллекта и свет, дающий обзор.",
+      "paths": [
+        {
+          "title": "Свет по толпе",
+          "text": "Celestial Saddle вешает Solar Bind через Illuminate, Wizard's Staff делает Spirit Form горящей аурой.",
+          "souv": [
+            "Celestial Saddle",
+            "Wizard's Staff",
+            "Staff of the Scion",
+            "Frostburn Skull",
+            "Keen Beacon"
+          ],
+          "ant": [
+            "Timeless Relic",
+            "Spell Prism",
+            "Devil's Will"
+          ]
+        },
+        {
+          "title": "Поддержка",
+          "text": "Prayer Beads даёт ману двоим, Sanctified Shroud — барьер союзникам от Blinding Light.",
+          "souv": [
+            "Prayer Beads",
+            "Sanctified Shroud",
+            "Circlet of the Omniscience",
+            "Fundamental Threads",
+            "Gorgon's Gem"
+          ],
+          "ant": [
+            "Telescope",
+            "Wand of the Brine",
+            "Arcanist's Armor"
+          ]
+        }
+      ],
+      "combos": [
+        "Celestial Saddle: Illuminate сразу снимает маг. сопротивление под весь следующий урон.",
+        "Wizard's Staff + Keen Beacon: частые касты и усиливают ауру, и ставят турели.",
+        "Gorgon's Gem растит интеллект — а с ним Bright Speed и урон Wizard's Staff."
+      ],
+      "build": "Spell Prism первой, затем Timeless Relic. Для поддержки — Telescope (без свитка) и Arcanist's Armor."
+    },
+    "wr": {
+      "skills": "Shackleshot и Windrun — первыми, Focus Fire — при каждой возможности. Powershot — если идёте через Behemoth's Sinew. В событии есть Gale Force (ветер толкает врагов в выбранную сторону) и пассивка Tailwind: каждый каст даёт рывок скорости.",
+      "paths": [
+        {
+          "title": "Focus Fire по толпе",
+          "text": "Scattering Prism превращает Focus Fire в стрельбу по всем врагам вокруг. Сувениры на атаку срабатывают от каждого выстрела.",
+          "souv": [
+            "Scattering Prism",
+            "Nightsilver Glaive",
+            "Flightless Tachi",
+            "Olympian Gauntlets",
+            "Side Gunner"
+          ],
+          "ant": [
+            "Ballista",
+            "Watcher's Gaze",
+            "Elven Tunic"
+          ]
+        },
+        {
+          "title": "Powershot",
+          "text": "Behemoth's Sinew навсегда растит урон Powershot за элиту, капитанов и боссов, Sunbreeze Twine усиливает урон за каждую цель Shackleshot.",
+          "souv": [
+            "Behemoth's Sinew",
+            "Sunbreeze Twine",
+            "Ultimyr Hellchains",
+            "King's Pincer",
+            "Aggron's Lucky Tibia"
+          ],
+          "ant": [
+            "Spell Prism",
+            "Trident",
+            "Apex"
+          ]
+        }
+      ],
+      "combos": [
+        "Scattering Prism + Nightsilver Glaive: каждый выстрел Whirlwind ещё и отскакивает глефой.",
+        "Bladed Fletchettes + Windrun: каждое уклонение отвечает стрелой с эффектами атаки.",
+        "Sunbreeze Twine: Shackleshot по толпе — +20% урона за каждую задетую цель."
+      ],
+      "build": "Ballista первой (Enchanted Quiver + Dragon Lance), затем Watcher's Gaze."
+    },
+    "mars": {
+      "skills": "Spear of Mars — первым: урон по линии и стан о стены. God's Rebuke — вторым: крит с бонусом по капитанам и боссам. Bulwark — по уровню. Пассивка события Dauntless: реген хп растёт за каждого врага рядом, сильнее за капитанов и боссов.",
+      "paths": [
+        {
+          "title": "Танк в толпе",
+          "text": "Legion Standard ставит рядом 4 солдат, Colosseum — двойную арену. Стойте в центре толпы: Dauntless лечит тем быстрее, чем больше врагов.",
+          "souv": [
+            "Legion Standard",
+            "Colosseum",
+            "Rigwarl's Backplate",
+            "Veil of Avernus",
+            "Fishing Pole"
+          ],
+          "ant": [
+            "Vermillion Robe",
+            "Giant's Ring",
+            "Arcanist's Armor"
+          ]
+        },
+        {
+          "title": "Копьё и щит",
+          "text": "Boomstick взрывает копьё на 150% урона, Total Rebuke бьёт God's Rebuke в обе стороны.",
+          "souv": [
+            "Boomstick",
+            "Total Rebuke",
+            "Nothl Spear",
+            "Aziyog Scythe",
+            "Trample Claws"
+          ],
+          "ant": [
+            "Penta-Edged Sword",
+            "Havoc Hammer",
+            "Paladin Sword"
+          ]
+        }
+      ],
+      "combos": [
+        "Legion Standard + Rigwarl's Backplate: под Bulwark вас не пробить, а солдаты бьют за вас.",
+        "Nothl Spear: способности за хп вместо маны — Dauntless покрывает расход.",
+        "Vermillion Robe жжёт всё вокруг, пока Mars держит толпу на себе."
+      ],
+      "build": "Paladin Sword первой, затем Vermillion Robe (Radiance + Crimson Guard)."
+    },
+    "dawn": {
+      "skills": "Starbreaker — первым: основной урон. Celestial Hammer — вторым. Luminosity — по уровню (с Solar Battery — раньше). Пассивка события Break of Dawn: стак за каждую потерянную долю хп, каждый стак добавляет базовый урон; без входящего урона стаки сгорают.",
+      "paths": [
+        {
+          "title": "Удары и Luminosity",
+          "text": "Solar Battery даёт 5 секунд заряженных атак, Sunward Armor отвечает ударом Starbreaker на урон по вам.",
+          "souv": [
+            "Solar Battery",
+            "Sunward Armor",
+            "Axe",
+            "Aziyog Scythe",
+            "Trample Claws"
+          ],
+          "ant": [
+            "Paladin Sword",
+            "Penta-Edged Sword",
+            "Elven Tunic"
+          ]
+        },
+        {
+          "title": "Солнце и лечение",
+          "text": "Pulsar Explosion выпускает 8 молотов при приземлении ульты, Gleaming Hammer оставляет на земле молот с аурой лечения.",
+          "souv": [
+            "Pulsar Explosion",
+            "Gleaming Hammer",
+            "Circlet of the Omniscience",
+            "Fundamental Threads",
+            "Veil of Avernus"
+          ],
+          "ant": [
+            "Vermillion Robe",
+            "Spell Prism",
+            "Arcanist's Armor"
+          ]
+        }
+      ],
+      "combos": [
+        "Pulsar Explosion + Break of Dawn: после приземления урон сразу на максимуме — 8 секунд бейте капитанов.",
+        "Circlet: лечение Luminosity и Solar Guardian бьёт врагов рядом.",
+        "Sunward Armor и Axe срабатывают, когда по вам бьют — стойте в толпе."
+      ],
+      "build": "Paladin Sword первой, затем Penta-Edged Sword или Vermillion Robe — по выбранному пути."
+    },
+    "bex": {
+      "skills": "Cosmic Horrors — основа: призванные ужасы бьют врагов. Eldritch Grasp — контроль, Shriek — урон (с Curse Whistle ещё и лечение союзникам). The Howling Mass — ультимейт, берите при каждой возможности.",
+      "paths": [
+        {
+          "title": "Армия ужасов",
+          "text": "Fertile Wraps рождает ужасов из врагов под Eldritch Grasp, Bloated Bilesac взрывает их при смерти. Чем больше призванных, тем лучше.",
+          "souv": [
+            "Bloated Bilesac",
+            "Fertile Wraps",
+            "Skeletal Grimoire",
+            "Aiushtha's Pendant",
+            "Chaotic Sacrifice"
+          ],
+          "ant": [
+            "Book of the Dead",
+            "Timeless Relic",
+            "Spell Prism"
+          ]
+        },
+        {
+          "title": "Безумие ульты",
+          "text": "Engorger's Orb растит область и длительность The Howling Mass за каждое убийство, Curse Whistle лечит команду через Shriek.",
+          "souv": [
+            "Engorger's Orb",
+            "Curse Whistle",
+            "Frostburn Skull",
+            "Staff of the Scion",
+            "Voodoo Staff"
+          ],
+          "ant": [
+            "Timeless Relic",
+            "Spell Prism",
+            "Arcanist's Armor"
+          ]
+        }
+      ],
+      "combos": [
+        "Fertile Wraps + Bloated Bilesac: враги рождают ужасов, а те взрываются при смерти — цепная реакция.",
+        "Skeletal Grimoire и Aiushtha's Pendant добавляют ещё призванных к армии.",
+        "Voodoo Staff: каждый каст ульты ставит Death Ward."
+      ],
+      "build": "Spell Prism первой, затем Timeless Relic. Book of the Dead — ещё 4 призванных к армии."
+    }
+  },
+
   comps: [
     { title: "Бесплатный старт", note: "Без единой шестерёнки", heroes: ["legion", "timber", "gyro", "darkseer"] },
     { title: "Первая разблокировка — Largo", note: "Хил решает большинство проблем", heroes: ["largo", "legion", "timber", "hoodwink"] },

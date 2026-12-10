@@ -27,7 +27,7 @@
   const ico = (name, fallback = "◆", cls = "ico") => {
     const k = iconKey(name);
     return k
-      ? `<img class="${cls}" src="${iconSrc(k)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${fallback}'))">`
+      ? `<img class="${cls}" src="${iconSrc(k)}" alt="" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r='+Date.now()}else this.replaceWith(document.createTextNode('${fallback}'))">`
       : `<span class="${cls} ico-fb">${fallback}</span>`;
   };
   const chipIco = (name) => (iconKey(name) ? ico(name, "", "chip-ico") : "");
